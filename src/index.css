@@ -1,0 +1,306 @@
+/* 1. Variables */
+:root {
+  --bg: #b1c0f3;
+  --primary: #4f46e5;
+  --soft: #dbe4ff;
+  --deep: #1e1b4b;
+  --success: #10b981;
+  --danger: #e11d48;
+  --text: #1e2a44;
+  --radius: 12px;
+  --shadow: 0 4px 12px rgba(30, 27, 75, 0.08);
+}
+
+/* 2. Global */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Caveat", cursive;
+  font-size: 20px;
+  background-color: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+}
+
+input,
+select,
+button {
+  font-family: inherit;
+}
+
+/* 3. App */
+.app {
+  max-width: 900px;
+  min-height: 100vh;
+  margin: 0 auto;
+  padding: 40px 25px;
+}
+
+/* 4. Header */
+.app > h1 {
+  background-color: var(--primary);
+  color: white;
+  text-align: center;
+  padding: 30px;
+  font-size: 56px;
+  font-weight: 700;
+  border-radius: var(--radius);
+  margin-bottom: 30px;
+  box-shadow: var(--shadow);
+}
+
+.plane {
+  vertical-align: middle;
+  margin-right: 10px;
+  animation: fly 3s ease-in-out infinite;
+}
+
+@keyframes fly {
+  0%,
+  100% {
+    transform: translate(0, 0) rotate(0);
+  }
+  50% {
+    transform: translate(10px, -6px) rotate(8deg);
+  }
+}
+
+/* 5. Places (3 cards) */
+.places {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin-bottom: 30px;
+}
+
+.place {
+  height: 90px;
+  border-radius: var(--radius);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-size: 26px;
+  transition: transform 0.25s;
+}
+
+.place:hover {
+  transform: rotate(-2deg) scale(1.03);
+}
+
+.mountains {
+  background: #f5c28b;
+  color: #7a4a1c;
+}
+
+.beach {
+  background: #9fd8cf;
+  color: #0b5a4e;
+}
+
+.city {
+  background: #c9b8f0;
+  color: #40287a;
+}
+
+/* 6. Form */
+form {
+  background-color: var(--soft);
+  padding: 25px;
+  border-radius: var(--radius);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 30px;
+  box-shadow: var(--shadow);
+}
+
+form h1,
+form h3 {
+  width: 100%;
+  text-align: center;
+  font-size: 32px;
+  font-weight: 700;
+  margin-bottom: 10px;
+  color: var(--deep);
+}
+
+input[type="text"],
+select {
+  padding: 10px 12px;
+  border: 2px solid transparent;
+  border-radius: 6px;
+  font-size: 22px;
+  background: white;
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+input[type="text"] {
+  flex: 1;
+  min-width: 150px;
+}
+
+input[type="text"]:focus,
+select:focus {
+  border-color: var(--primary);
+}
+
+/* 7. Buttons */
+button {
+  background-color: var(--primary);
+  color: white;
+  border: none;
+  padding: 10px 22px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 22px;
+  font-weight: 700;
+  transition: background-color 0.2s, transform 0.1s;
+}
+
+button:hover {
+  background-color: var(--success);
+}
+
+button:active {
+  transform: scale(0.96);
+}
+
+/* 8. Packing list */
+ul {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+}
+
+li {
+  background-color: white;
+  padding: 14px 18px;
+  border-radius: 8px;
+  border-left: 5px solid var(--primary);
+  font-size: 26px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  box-shadow: var(--shadow);
+  transition: transform 0.15s;
+}
+
+li:hover {
+  transform: translateY(-2px);
+}
+
+li input[type="checkbox"] {
+  width: 22px;
+  height: 22px;
+  accent-color: var(--success);
+  cursor: pointer;
+}
+
+/* Delete button inside a row */
+li button {
+  margin-left: auto;
+  padding: 6px 10px;
+  background: transparent;
+  color: var(--danger);
+  display: flex;
+  align-items: center;
+}
+
+li button:hover {
+  background-color: #ffe4ea;
+}
+
+li.packed {
+  border-left-color: var(--success);
+  background-color: #ecfdf5;
+}
+
+li span.packed {
+  text-decoration: line-through;
+  color: #9aa3b2;
+}
+
+/* 9. Actions (sort + clear) */
+.actions {
+  margin-top: 20px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  justify-content: center;
+}
+
+/* 10. Stats */
+.stats {
+  display: block;
+  margin-top: 30px;
+  padding: 20px;
+  background-color: var(--deep);
+  color: white;
+  text-align: center;
+  border-radius: var(--radius);
+  font-size: 26px;
+}
+
+/* 11. Responsive */
+@media (max-width: 600px) {
+  .app {
+    padding: 20px 12px;
+  }
+
+  .app > h1 {
+    font-size: 40px;
+    padding: 20px;
+  }
+
+  .places {
+    grid-template-columns: 1fr;
+  }
+
+  .place {
+    height: 70px;
+  }
+
+  ul {
+    grid-template-columns: 1fr;
+  }
+
+  form {
+    flex-direction: column;
+  }
+
+  input[type="text"],
+  select,
+  form button {
+    width: 100%;
+  }
+
+  .actions {
+    flex-direction: column;
+  }
+
+  .actions select,
+  .actions button {
+    width: 100%;
+  }
+}
+
+/* 12. Respect users who prefer less motion */
+@media (prefers-reduced-motion: reduce) {
+  .plane {
+    animation: none;
+  }
+
+  .place,
+  li {
+    transition: none;
+  }
+}
